@@ -31,3 +31,5 @@ INSERT INTO saison (nom, debut, fin, pourcentage) VALUES
 INSERT INTO majoration_jour (jour, pourcentage) VALUES
     ('VENDREDI', 120),
     ('SAMEDI', 120);
+
+INSERT OR IGNORE INTO remise_duree (min_nuits, pourcentage) VALUES (7, 10), (14, 15);
