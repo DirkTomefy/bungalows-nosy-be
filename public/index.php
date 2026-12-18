@@ -58,8 +58,12 @@ Flight::route('POST /devis', fn () => page(
     (new ReservationController(Base::ouvrir()))->verifier(demande(), jourDuFormulaire())
 ));
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver      enregistre la réservation
-//   POST /annuler/@id    annule une réservation
+Flight::route('POST /reserver', fn () => page(
+    (new ReservationController(Base::ouvrir()))->pageReserver(demande(), jourDuFormulaire())
+));
+
+Flight::route('POST /annuler/@id', fn ($id) => page(
+    (new ReservationController(Base::ouvrir()))->pageAnnuler((int) $id, jourDuFormulaire())
+));
 
 Flight::start();

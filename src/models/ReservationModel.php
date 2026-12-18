@@ -74,6 +74,25 @@ class ReservationModel extends Model
         return (int) $this->db->lastInsertId();
     }
 
+    public function trouver(int $id): ?array
+    {
+        $stmt = $this->db->prepare('SELECT * FROM reservation WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    /** Annulation logique (R13) : la ligne reste, son statut devient ANNULEE. */
+    public function marquerAnnulee(int $id, int $penalite, int $remboursement, string $jour): void
+    {
+        $stmt = $this->db->prepare(
+            "UPDATE reservation
+                SET statut = 'ANNULEE', penalite = :penalite, remboursement = :remboursement, annulee_le = :jour
+              WHERE id = :id AND statut = 'CONFIRMEE'"
+        );
+        $stmt->execute([':penalite' => $penalite, ':remboursement' => $remboursement, ':jour' => $jour, ':id' => $id]);
+    }
+
     /** R9 : séjours CONFIRMEE du client dont le départ est à la date du jour ou avant (courriel sans casse ni espaces). */
     public function sejoursTermines(string $email, string $jour): int
     {
