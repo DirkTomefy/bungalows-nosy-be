@@ -81,7 +81,26 @@ CREATE TABLE sejour_minimal (
     CHECK (debut <= fin)
 );
 
+CREATE TABLE bareme_penalite (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    haute_saison INTEGER NOT NULL CHECK (haute_saison IN (0, 1)),  -- arrivée en haute saison ?
+    jours_min    INTEGER,          -- NULL = pas de limite basse (arrivée dépassée incluse)
+    jours_max    INTEGER,          -- NULL = pas de limite haute
+    pourcentage  INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    CHECK (jours_min IS NULL OR jours_max IS NULL OR jours_max >= jours_min)
+);
 
+CREATE TABLE penalite (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_reservation  INTEGER NOT NULL UNIQUE REFERENCES reservation(id),
+    date_annulation TEXT    NOT NULL,       -- 'AAAA-MM-JJ'
+    jours_avant     INTEGER NOT NULL,       -- jours entre annulation et arrivée
+    pourcentage     INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    net             INTEGER NOT NULL,       -- net de la réservation au moment de l'annulation
+    montant         INTEGER NOT NULL CHECK (montant >= 0),       -- round(net × pourcentage / 100)
+    verse           INTEGER NOT NULL CHECK (verse >= 0),         -- déjà versé en ligne
+    remboursement   INTEGER NOT NULL CHECK (remboursement >= 0), -- max(0, verse − montant)
+    reste_du        INTEGER NOT NULL CHECK (reste_du >= 0)       -- max(0, montant − verse)
 CREATE TABLE taxe_sejour (
     id                 INTEGER PRIMARY KEY CHECK (id = 1),
     montant_par_adulte INTEGER NOT NULL CHECK (montant_par_adulte >= 0),
