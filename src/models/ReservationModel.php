@@ -2,6 +2,7 @@
 namespace Bungalows\models;
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use PDO;
 
 class ReservationModel
@@ -24,6 +25,31 @@ class ReservationModel
      * statut = 'CONFIRMEE' et cree_le = maintenant par défaut.
      * penalite, remboursement et annulee_le restent NULL (renseignés à l'annulation).
      */
+
+    public static function validerDates(string $arrivee, string $depart): array
+    {
+        $erreurs = [];
+
+        if (Dates::lire($arrivee) === null) {
+            $erreurs['arrivee'] = "La date d'arrivée doit être une date valide au format AAAA-MM-JJ.";
+        }
+        if (Dates::lire($depart) === null) {
+            $erreurs['depart'] = "La date de départ doit être une date valide au format AAAA-MM-JJ.";
+        }
+
+        if (!empty($erreurs)) {
+            return $erreurs;
+        }
+
+        if (Dates::ecartJours(date('Y-m-d'), $arrivee) < 0) {
+            $erreurs['arrivee'] = "La date d'arrivée ne peut pas être dans le passé.";
+        }
+        if (Dates::ecartJours($arrivee, $depart) <= 0) {
+            $erreurs['depart'] = "La date de départ doit être strictement après la date d'arrivée.";
+        }
+
+        return $erreurs;
+    }
     public function insert(array $data): int
     {
         $sql = "INSERT INTO reservation (
