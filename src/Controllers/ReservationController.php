@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Bungalows\Controllers;
 
 use Bungalows\Dates;
+use Bungalows\models\AcompteModel;
 use Bungalows\models\BungalowModel;
 use Bungalows\models\Disponibilite;
 use Bungalows\models\MajorationModel;
@@ -47,7 +48,7 @@ final class ReservationController
         ];
     }
 
-    /** Calcule le devis (R5, R6, R8 à R11) : prix de chaque nuit, sous-total, remise retenue, net, taxe, total. */
+    /** Calcule le devis (R5, R6, R8 à R12) : prix de chaque nuit, sous-total, remise retenue, net, taxe, total, acompte. */
     private function devis(array $saisie, string $jour): array
     {
         $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
@@ -79,6 +80,9 @@ final class ReservationController
         $taxe = (new TaxeModel($this->db))->taxeSejour($saisie['adultes'], count($nuits));
         $total = $net + $taxe;
 
+        // R12 : acompte payé en ligne, calculé sur le net (hors taxe)
+        $acompte = (new AcompteModel($this->db))->acompte($net, $saisie['arrivee'], $jour);
+
         $lignes = [
             ['Nombre de nuits', (string) count($nuits)],
             ['Sous-total', $sousTotal],
@@ -90,6 +94,7 @@ final class ReservationController
             ['Net', $net],
             ['Taxe de séjour (payée sur place)', $taxe],
             ['Total', $total],
+            ['Acompte à verser en ligne', $acompte],
         ];
 
         return ['lignes' => $lignes, 'detail' => $detail];
