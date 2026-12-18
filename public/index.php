@@ -55,7 +55,7 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', fn () => page(
-    (new DisponibiliteController(Base::ouvrir()))->verifier(demande())
+    (new DisponibiliteController(Base::ouvrir()))->verifier(demande(), jourDuFormulaire())
 ));
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

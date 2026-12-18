@@ -12,9 +12,9 @@ final class DisponibiliteController
     public function __construct(private PDO $db) {}
 
     /** Contrôle la demande (R1, R3, R4), puis la disponibilité (R2) seulement si la demande est valide. */
-    public function verifier(array $saisie): array
+    public function verifier(array $saisie, string $jour): array
     {
-        $erreurs = array_values((new ReservationModel($this->db))->valider($saisie));
+        $erreurs = array_values((new ReservationModel($this->db))->valider($saisie, $jour));
 
         if (!$erreurs && !(new Disponibilite($this->db))
             ->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {

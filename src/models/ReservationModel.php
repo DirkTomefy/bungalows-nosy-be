@@ -5,10 +5,14 @@ use Bungalows\Dates;
 
 class ReservationModel extends Model
 {
-    public static function validerDates(array $r): array
+    /** R1. $jour est la date du jour, reçue en paramètre (simulation possible). */
+    public static function validerDates(array $r, string $jour): array
     {
         $erreurs = [];
 
+        if (Dates::lire($jour) === null) {
+            $erreurs['jour'] = "La date du jour doit être une date valide au format AAAA-MM-JJ.";
+        }
         if (Dates::lire($r['arrivee']) === null) {
             $erreurs['arrivee'] = "La date d'arrivée doit être une date valide au format AAAA-MM-JJ.";
         }
@@ -20,7 +24,7 @@ class ReservationModel extends Model
             return $erreurs;
         }
 
-        if (Dates::ecartJours(date('Y-m-d'), $r['arrivee']) < 0) {
+        if (Dates::ecartJours($jour, $r['arrivee']) < 0) {
             $erreurs['arrivee'] = "La date d'arrivée ne peut pas être dans le passé.";
         }
         if (Dates::ecartJours($r['arrivee'], $r['depart']) <= 0) {
@@ -104,14 +108,14 @@ class ReservationModel extends Model
         return $erreurs;
     }
 
-    public function valider(array $r): array
+    /** Un refus de date s'affiche seul ; les refus de durée, d'adulte et de capacité se cumulent. */
+    public function valider(array $r, string $jour): array
     {
-        $erreurs = $this->validerDates($r);
-
-        if (empty($erreurs)) {
-            $erreurs = $this->validerSejour($r);
+        $erreurs = self::validerDates($r, $jour);
+        if (!empty($erreurs)) {
+            return $erreurs;
         }
 
-        return $erreurs + $this->validerBungalow($r);
+        return $this->validerSejour($r) + $this->validerBungalow($r);
     }
 }
