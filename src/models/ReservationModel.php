@@ -1,17 +1,37 @@
 <?php
 namespace Bungalows\models;
 
-use Bungalows\Base;
 use Bungalows\Dates;
-use PDO;
 
-class ReservationModel
+class ReservationModel extends Model
 {
-    private PDO $db;
-
-    public function __construct(?PDO $db = null)
+    /** R1. $jour est la date du jour, reçue en paramètre (simulation possible). */
+    public static function validerDates(array $r, string $jour): array
     {
-        $this->db = $db ?? Base::ouvrir();
+        $erreurs = [];
+
+        if (Dates::lire($jour) === null) {
+            $erreurs['jour'] = "La date du jour doit être une date valide au format AAAA-MM-JJ.";
+        }
+        if (Dates::lire($r['arrivee']) === null) {
+            $erreurs['arrivee'] = "La date d'arrivée doit être une date valide au format AAAA-MM-JJ.";
+        }
+        if (Dates::lire($r['depart']) === null) {
+            $erreurs['depart'] = "La date de départ doit être une date valide au format AAAA-MM-JJ.";
+        }
+
+        if (!empty($erreurs)) {
+            return $erreurs;
+        }
+
+        if (Dates::ecartJours($jour, $r['arrivee']) < 0) {
+            $erreurs['arrivee'] = "La date d'arrivée ne peut pas être dans le passé.";
+        }
+        if (Dates::ecartJours($r['arrivee'], $r['depart']) <= 0) {
+            $erreurs['depart'] = "La date de départ doit être strictement après la date d'arrivée.";
+        }
+
+        return $erreurs;
     }
 
     /**
@@ -25,31 +45,6 @@ class ReservationModel
      * statut = 'CONFIRMEE' et cree_le = maintenant par défaut.
      * penalite, remboursement et annulee_le restent NULL (renseignés à l'annulation).
      */
-
-    public static function validerDates(array $r): array
-    {
-        $erreurs = [];
-
-        if (Dates::lire($r['arrivee']) === null) {
-            $erreurs['arrivee'] = "La date d'arrivée doit être une date valide au format AAAA-MM-JJ.";
-        }
-        if (Dates::lire($r['depart']) === null) {
-            $erreurs['depart'] = "La date de départ doit être une date valide au format AAAA-MM-JJ.";
-        }
-
-        if (!empty($erreurs)) {
-            return $erreurs;
-        }
-
-        if (Dates::ecartJours(date('Y-m-d'), $r['arrivee']) < 0) {
-            $erreurs['arrivee'] = "La date d'arrivée ne peut pas être dans le passé.";
-        }
-        if (Dates::ecartJours($r['arrivee'], $r['depart']) <= 0) {
-            $erreurs['depart'] = "La date de départ doit être strictement après la date d'arrivée.";
-        }
-
-        return $erreurs;
-    }
     public function insert(array $data): int
     {
         $sql = "INSERT INTO reservation (
@@ -78,7 +73,8 @@ class ReservationModel
 
         return (int) $this->db->lastInsertId();
     }
-     public function validerBungalow(array $r): array
+
+    public function validerBungalow(array $r): array
     {
         $erreurs = [];
 
@@ -89,12 +85,15 @@ class ReservationModel
             return $erreurs;
         }
 
-        if ($r['adultes'] + $r['enfants'] > (int) $bungalow['capacite']) {
-            $erreurs['capacite'] = "Ce bungalow accueille au maximum {$bungalow['capacite']} personnes.";
+        // R3 : deux enfants occupent une place, arrondi à l'entier supérieur.
+        $places = $r['adultes'] + intdiv($r['enfants'] + 1, 2);
+        if ($places > (int) $bungalow['capacite']) {
+            $erreurs['capacite'] = "Capacité dépassée : $places places nécessaires pour {$bungalow['capacite']}.";
         }
 
         return $erreurs;
     }
+
     public function validerSejour(array $r): array
     {
         $erreurs = [];
@@ -108,14 +107,15 @@ class ReservationModel
 
         return $erreurs;
     }
-    public function valider(array $r): array
-    {
-        $erreurs = $this->validerDates($r);
 
-        if (empty($erreurs)) {
-            $erreurs = $this->validerSejour($r);
+    /** Un refus de date s'affiche seul ; les refus de durée, d'adulte et de capacité se cumulent. */
+    public function valider(array $r, string $jour): array
+    {
+        $erreurs = self::validerDates($r, $jour);
+        if (!empty($erreurs)) {
+            return $erreurs;
         }
 
-        return $erreurs + $this->validerBungalow($r);
+        return $this->validerSejour($r) + $this->validerBungalow($r);
     }
 }

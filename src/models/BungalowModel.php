@@ -3,18 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows\models;
 
-use Bungalows\Base;
-use PDO;
-
-class BungalowModel
+class BungalowModel extends Model
 {
-    private PDO $db;
-
-    public function __construct(?PDO $db = null)
-    {
-        $this->db = $db ?? Base::ouvrir();
-    }
-
     public function findAll(): array
     {
         return $this->db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll();
