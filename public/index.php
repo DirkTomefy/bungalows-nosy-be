@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
-use Bungalows\Controllers\DisponibiliteController;
+use Bungalows\Controllers\ReservationController;
 use Bungalows\models\BungalowModel;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -55,7 +55,7 @@ function jourDuFormulaire(): string
 Flight::route('GET /', fn () => page());
 
 Flight::route('POST /devis', fn () => page(
-    (new DisponibiliteController(Base::ouvrir()))->verifier(demande(), jourDuFormulaire())
+    (new ReservationController(Base::ouvrir()))->verifier(demande(), jourDuFormulaire())
 ));
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

@@ -7,7 +7,7 @@ use Bungalows\models\Disponibilite;
 use Bungalows\models\ReservationModel;
 use PDO;
 
-final class DisponibiliteController
+final class ReservationController
 {
     public function __construct(private PDO $db) {}
 
