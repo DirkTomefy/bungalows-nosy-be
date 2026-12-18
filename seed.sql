@@ -42,3 +42,6 @@ INSERT INTO sejour_minimal (raison, debut, fin, nuits_min) VALUES
 INSERT INTO sejour_minimal (raison, debut, fin, nuits_min)
 SELECT 'HAUTE', debut, fin, 3 FROM saison WHERE nom = 'HAUTE';
 INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), (5, 8);
+
+
+INSERT OR IGNORE INTO taxe_sejour (id, montant_par_adulte, max_nuits) VALUES (1, 2000, 7);

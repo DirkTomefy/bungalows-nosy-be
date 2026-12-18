@@ -82,3 +82,10 @@ CREATE TABLE sejour_minimal (
 );
 
 
+CREATE TABLE taxe_sejour (
+    id                 INTEGER PRIMARY KEY CHECK (id = 1),
+    montant_par_adulte INTEGER NOT NULL CHECK (montant_par_adulte >= 0),
+    max_nuits          INTEGER NOT NULL CHECK (max_nuits > 0)
+);
+ 
+ 
