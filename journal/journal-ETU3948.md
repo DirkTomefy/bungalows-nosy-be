@@ -17,7 +17,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
+| 0 | 18/12 10h50 | 1 | Disponibilité (R2) : `models/Disponibilite.php` (une requête SQL), `DisponibiliteController`, route `POST /devis` | `4e219ba` | Date du jour 2026-12-18. Ylang 14→16 janv, 13→15 janv, 12→16 janv : refus occupé. Ylang 16→18 janv : accepté. Vanille 2→4 mars : refus fermeture. Vanille 27 fév→1er mars et 8→10 mars : acceptés. Même séjour avec la réservation ignorée : libre | Départ et arrivée le même jour acceptés (`<` et non `<=`). Seul R2 est contrôlé : R1, R3, R4 viennent de la personne A |
 | 1 | | | | | | |
 | 2 | | | | | | |
 | 3 | | | | | | |
