@@ -33,3 +33,5 @@ INSERT INTO majoration_jour (jour, pourcentage) VALUES
     ('SAMEDI', 120);
 
 INSERT OR IGNORE INTO remise_duree (min_nuits, pourcentage) VALUES (7, 10), (14, 15);
+
+INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), (5, 8);

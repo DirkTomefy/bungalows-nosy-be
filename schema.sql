@@ -44,6 +44,11 @@ CREATE TABLE remise_duree (
     pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100)
 );
 
+CREATE TABLE remise_fidelite (
+    min_sejours INTEGER PRIMARY KEY CHECK (min_sejours > 0),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100)
+);
+
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
 
 

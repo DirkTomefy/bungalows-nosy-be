@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 13h32 | 1 | Refus d'un nombre d'enfants négatif | `a4d016c` | Vanille 2/-1 : refus. Vanille 2/0 : accepté |  |
 | 7 | 18/12 13h51 | 2 | Remise de longue durée (R8) : table `remise_duree` (`52fa693`, `fc745ba`) et `RemiseModel` | `8daac04` | 6 nuits : 0 %. 7 et 13 nuits : 10 %. 14 nuits : 15 %. Montants des exemples B (133 200) et F (555 000) | Nouvelle table : supprimer `data/bungalows.sqlite` avant de lancer |
 | 8 | 18/12 13h57 | 2 | Affichage du nombre de nuits et de la remise (R8) dans la page, fonction `lignesDevis()` | `7695b1f` | Vanille 8→14 fév : aucune, 8→15 fév : 10 %. Baobab 1er→14 mars : 10 %, 1er→15 mars : 15 % | Montant pas encore affiché : attend le prix des nuits (R5, R6) de la personne A |
+| 9 | 18/12 14h28 | 2 | Remise de fidélité (R9) : table `remise_fidelite`, `RemiseModel::pourcentageFidelite()` et `contientHauteSaison()`, `ReservationModel::sejoursTermines()`, affichage dans `lignesDevis()` | à compléter | Date du jour 2026-12-18, Vanille 8→13 fév : Faly 5 séjours, 8 % ; Rakoto 2 séjours (celui de janvier 2027 est futur), 5 % ; inconnu 0 %. Vanille 13→18 juil, Faly : non applicable (haute saison). Courriel avec espaces et majuscules : même client | Nouvelle table : supprimer `data/bungalows.sqlite`. Séjour annulé non compté. R10 pas encore fait |
 
 ## Relectures croisées
 

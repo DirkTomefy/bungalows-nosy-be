@@ -74,6 +74,18 @@ class ReservationModel extends Model
         return (int) $this->db->lastInsertId();
     }
 
+    /** R9 : séjours CONFIRMEE du client dont le départ est à la date du jour ou avant (courriel sans casse ni espaces). */
+    public function sejoursTermines(string $email, string $jour): int
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*) FROM reservation
+              WHERE lower(trim(email)) = :email AND statut = 'CONFIRMEE' AND depart <= :jour"
+        );
+        $stmt->execute([':email' => strtolower(trim($email)), ':jour' => $jour]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
     public function validerBungalow(array $r): array
     {
         $erreurs = [];
