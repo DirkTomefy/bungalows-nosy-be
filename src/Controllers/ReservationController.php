@@ -9,6 +9,7 @@ use Bungalows\models\Disponibilite;
 use Bungalows\models\MajorationModel;
 use Bungalows\models\ReservationModel;
 use Bungalows\models\RemiseModel;
+use Bungalows\models\SejourMinimalModel;
 use Bungalows\models\TaxeModel;
 use PDO;
 
@@ -21,9 +22,16 @@ final class ReservationController
     {
         $erreurs = array_values((new ReservationModel($this->db))->valider($saisie, $jour));
 
-        if (!$erreurs && !(new Disponibilite($this->db))
-            ->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
-            $erreurs[] = 'Bungalow occupé ou fermé sur au moins une nuit de ce séjour.';
+        // R7 et R2 ne sont contrôlés que si la demande est valide (§2.4) ; les deux refus peuvent s'afficher ensemble.
+        if (!$erreurs) {
+            $minimum = (new SejourMinimalModel($this->db))->nuitsMinimum($saisie['arrivee'], $saisie['depart']);
+            if (count(Dates::nuits($saisie['arrivee'], $saisie['depart'])) < $minimum) {
+                $erreurs[] = "Séjour minimal : $minimum nuits pour ces dates.";
+            }
+            if (!(new Disponibilite($this->db))
+                ->estLibre($saisie['id_bungalow'], $saisie['arrivee'], $saisie['depart'])) {
+                $erreurs[] = 'Bungalow occupé ou fermé sur au moins une nuit de ce séjour.';
+            }
         }
 
         $devis = $erreurs ? ['lignes' => [], 'detail' => []] : $this->devis($saisie, $jour);
