@@ -25,13 +25,8 @@ class PenaliteModel extends Model
 
         $joursAvant  = Dates::ecartJours($dateAnnulation, $arrivee);
         $hauteSaison = $this->estHauteSaison($arrivee);
-        if ($hauteSaison) {
-            $pourcentage = $this->pourcentage($hauteSaison, $joursAvant)* 2;
-        }
-        else{
-            $pourcentage = $this->pourcentage($hauteSaison, $joursAvant);
-        }
-        
+        // R14 : en haute saison, ce sont les seuils de jours qui sont doublés (table bareme_penalite), pas le pourcentage.
+        $pourcentage = $this->pourcentage($hauteSaison, $joursAvant);
 
         // Arrondi à l'ariary le plus proche, 0,5 vers le haut
         $montant = intdiv($net * $pourcentage + 50, 100);
@@ -50,7 +45,7 @@ class PenaliteModel extends Model
         ];
     }
 
-        /** R14 : seule la nuit d'arrivée compte pour savoir si on est en haute saison. */
+    /** R14 : seule la nuit d'arrivée compte pour savoir si on est en haute saison. */
     private function estHauteSaison(string $arrivee): bool
     {
         $stmt = $this->db->prepare(

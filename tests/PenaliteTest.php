@@ -6,8 +6,9 @@ require_once __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\models\PenaliteModel;
 
-// Les réservations de test sont annulées à la fin (rollBack) : la base n'est pas modifiée
-$db = Base::ouvrir();
+// Base en mémoire avec seed.sql : data/bungalows.sqlite n'est pas utilisée.
+$db = Base::enMemoire();
+$db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
 $db->beginTransaction();
 
 function reservation(PDO $db, string $arrivee, string $depart, int $net, int $verse): int

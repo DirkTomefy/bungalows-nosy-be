@@ -101,6 +101,8 @@ CREATE TABLE penalite (
     verse           INTEGER NOT NULL CHECK (verse >= 0),         -- déjà versé en ligne
     remboursement   INTEGER NOT NULL CHECK (remboursement >= 0), -- max(0, verse − montant)
     reste_du        INTEGER NOT NULL CHECK (reste_du >= 0)       -- max(0, montant − verse)
+);
+
 CREATE TABLE taxe_sejour (
     id                 INTEGER PRIMARY KEY CHECK (id = 1),
     montant_par_adulte INTEGER NOT NULL CHECK (montant_par_adulte >= 0),
