@@ -72,5 +72,13 @@ verifier('jour du départ de Rakoto', $reservations->sejoursTermines('rakoto@exe
 $db->exec("UPDATE reservation SET statut = 'ANNULEE' WHERE id = 1");
 verifier('un séjour annulé ne compte pas', $reservations->sejoursTermines('rakoto@exemple.mg', $jour), 1);
 
+echo "\n--- R10 : meilleureRemise (pas de cumul, égalité → longue durée) ---\n";
+verifier('aucune remise', RemiseModel::meilleureRemise(0, 0), ['type' => 'aucune', 'pourcentage' => 0]);
+verifier('longue durée seule', RemiseModel::meilleureRemise(10, 0), ['type' => 'longue durée', 'pourcentage' => 10]);
+verifier('fidélité seule', RemiseModel::meilleureRemise(0, 8), ['type' => 'fidélité', 'pourcentage' => 8]);
+verifier('exemple C : 10 % contre 8 %', RemiseModel::meilleureRemise(10, 8), ['type' => 'longue durée', 'pourcentage' => 10]);
+verifier('fidélité plus forte : 5 % contre 8 %', RemiseModel::meilleureRemise(5, 8), ['type' => 'fidélité', 'pourcentage' => 8]);
+verifier('égalité 10 % / 10 % : longue durée', RemiseModel::meilleureRemise(10, 10), ['type' => 'longue durée', 'pourcentage' => 10]);
+
 printf("\n%d / %d tests réussis\n", $ok, $total);
 exit($ok === $total ? 0 : 1);

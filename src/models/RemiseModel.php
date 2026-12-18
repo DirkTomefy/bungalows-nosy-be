@@ -22,7 +22,6 @@ final class RemiseModel extends Model
         return $pourcentage === false ? 0 : (int) $pourcentage;
     }
 
-    /** R9 : pourcentage de fidélité, 0 si au moins une nuit du séjour est de haute saison. */
     public function pourcentageFidelite(int $sejoursTermines, bool $hauteSaison): int
     {
         if ($hauteSaison) {
@@ -41,7 +40,6 @@ final class RemiseModel extends Model
         return $pourcentage === false ? 0 : (int) $pourcentage;
     }
 
-    /** Vrai si au moins une des nuits ('AAAA-MM-JJ') est dans une saison HAUTE (table saison, 'MM-JJ' inclus). */
     public function contientHauteSaison(array $nuits): bool
     {
         $st = $this->db->prepare(
@@ -54,6 +52,18 @@ final class RemiseModel extends Model
             }
         }
         return false;
+    }
+
+    
+    public static function meilleureRemise(int $longueDuree, int $fidelite): array
+    {
+        if ($longueDuree === 0 && $fidelite === 0) {
+            return ['type' => 'aucune', 'pourcentage' => 0];
+        }
+        if ($fidelite > $longueDuree) {   
+            return ['type' => 'fidélité', 'pourcentage' => $fidelite];
+        }
+        return ['type' => 'longue durée', 'pourcentage' => $longueDuree];
     }
 
     public static function montantRemise(int $sousTotal, int $pourcentage): int
