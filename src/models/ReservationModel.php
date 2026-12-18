@@ -104,6 +104,9 @@ class ReservationModel extends Model
         if ($r['adultes'] < 1) {
             $erreurs['adultes'] = "Il faut au moins un adulte.";
         }
+        if ($r['enfants'] < 0) {
+            $erreurs['enfants'] = "Le nombre d'enfants ne peut pas être négatif.";
+        }
 
         return $erreurs;
     }
