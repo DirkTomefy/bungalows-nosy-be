@@ -1,16 +1,16 @@
 <?php
 namespace Bungalows\models;
 
+use Bungalows\Base;
 use PDO;
 
 class ReservationModel
 {
     private PDO $db;
 
-    public function __construct(PDO $db)
+    public function __construct(?PDO $db = null)
     {
-        $this->db = $db;
-        $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $this->db = $db ?? Base::ouvrir();
     }
 
     /**
