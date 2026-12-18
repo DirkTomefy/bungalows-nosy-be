@@ -28,10 +28,15 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+Il y a une mauvaise conception de donne.Je l'ai remarque en regardant les test
+
 2. Une chose comprise grâce à elle :
+Je peut faire des chose plus vite et correct avec les verification que je ne peut pas voir
+
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+R1 que je sais expliquer
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [X] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [X] Je peux expliquer l'ensemble du code livré.
