@@ -69,13 +69,11 @@ CREATE TABLE majoration_jour (
 
 CREATE TABLE sejour_minimal (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_saison   INTEGER REFERENCES saison(id),
-    debut       TEXT,               -- 'MM-JJ', inclus
-    fin         TEXT,               -- 'MM-JJ', inclus
+    raison      TEXT    NOT NULL,
+    debut       TEXT    NOT NULL,   -- 'MM-JJ', inclus
+    fin         TEXT    NOT NULL,   -- 'MM-JJ', inclus
     nuits_min   INTEGER NOT NULL CHECK (nuits_min >= 1),
-    CHECK (
-        (id_saison IS NOT NULL AND debut IS NULL AND fin IS NULL)
-     OR (id_saison IS NULL AND debut IS NOT NULL AND fin IS NOT NULL AND debut <= fin)
-    )
+    CHECK (debut <= fin)
 );
+
 

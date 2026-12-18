@@ -34,11 +34,10 @@ INSERT INTO majoration_jour (jour, pourcentage) VALUES
 
 INSERT OR IGNORE INTO remise_duree (min_nuits, pourcentage) VALUES (7, 10), (14, 15);
 
--- Fêtes : 24 décembre au 1er janvier (coupé au 31/12)
-INSERT INTO sejour_minimal (id_saison, debut, fin, nuits_min) VALUES
-    (NULL, '12-24', '12-31', 5),
-    (NULL, '01-01', '01-01', 5);
 
--- Haute saison : une ligne par période HAUTE de la table saison
-INSERT INTO sejour_minimal (id_saison, debut, fin, nuits_min)
-SELECT id, NULL, NULL, 3 FROM saison WHERE nom = 'HAUTE';
+INSERT INTO sejour_minimal (raison, debut, fin, nuits_min) VALUES
+    ('FETES', '12-24', '12-31', 5),
+    ('FETES', '01-01', '01-01', 5);
+
+INSERT INTO sejour_minimal (raison, debut, fin, nuits_min)
+SELECT 'HAUTE', debut, fin, 3 FROM saison WHERE nom = 'HAUTE';
