@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
+**Binôme :** Tsimbina Mitantsoa FIDIMANANA (A) et Dirk Tomefy RAMANANTSALAMA (B)
 **Groupe / classe :**
 
 ## Répartition du travail
