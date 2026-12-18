@@ -95,14 +95,14 @@ class ReservationModel
 
         return $erreurs;
     }
-        public static function validerSejour(string $arrivee, string $depart, int $adultes): array
+    public static function validerSejour(array $r): array
     {
         $erreurs = [];
 
-        if (Dates::ecartJours($arrivee, $depart) > 30) {
+        if (Dates::ecartJours($r['arrivee'], $r['depart']) > 30) {
             $erreurs['depart'] = "Un séjour dure 30 nuits au plus.";
         }
-        if ($adultes < 1) {
+        if ($r['adultes'] < 1) {
             $erreurs['adultes'] = "Il faut au moins un adulte.";
         }
 
