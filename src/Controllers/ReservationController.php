@@ -9,6 +9,7 @@ use Bungalows\models\Disponibilite;
 use Bungalows\models\MajorationModel;
 use Bungalows\models\ReservationModel;
 use Bungalows\models\RemiseModel;
+use Bungalows\models\TaxeModel;
 use PDO;
 
 final class ReservationController
@@ -38,7 +39,7 @@ final class ReservationController
         ];
     }
 
-    /** Calcule le devis (R5, R6, R8 à R10) : prix de chaque nuit, sous-total, remise retenue, net. */
+    /** Calcule le devis (R5, R6, R8 à R11) : prix de chaque nuit, sous-total, remise retenue, net, taxe, total. */
     private function devis(array $saisie, string $jour): array
     {
         $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
@@ -66,6 +67,10 @@ final class ReservationController
         $montantRemise = RemiseModel::montantRemise($sousTotal, $retenue['pourcentage']);
         $net = $sousTotal - $montantRemise;
 
+        // R11 : taxe de séjour, jamais remisée, payée sur place
+        $taxe = (new TaxeModel($this->db))->taxeSejour($saisie['adultes'], count($nuits));
+        $total = $net + $taxe;
+
         $lignes = [
             ['Nombre de nuits', (string) count($nuits)],
             ['Sous-total', $sousTotal],
@@ -75,6 +80,8 @@ final class ReservationController
             ['Remise retenue', $retenue['pourcentage'] > 0 ? "{$retenue['type']} {$retenue['pourcentage']} %" : 'aucune'],
             ['Montant de la remise', $montantRemise],
             ['Net', $net],
+            ['Taxe de séjour (payée sur place)', $taxe],
+            ['Total', $total],
         ];
 
         return ['lignes' => $lignes, 'detail' => $detail];
