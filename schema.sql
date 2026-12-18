@@ -88,4 +88,4 @@ CREATE TABLE taxe_sejour (
     max_nuits          INTEGER NOT NULL CHECK (max_nuits > 0)
 );
  
- 
+INSERT OR IGNORE INTO acompte (id, pourcentage, arrondi, delai_jours) VALUES (1, 30, 1000, 7);
