@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Controllers\DisponibiliteController;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -52,9 +53,12 @@ function jourDuFormulaire(): string
 
 Flight::route('GET /', fn () => page());
 
+Flight::route('POST /devis', fn () => page(
+    (new DisponibiliteController(Base::ouvrir()))->verifier(demande())
+));
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
+//   POST /reserver      enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
