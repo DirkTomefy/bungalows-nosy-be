@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `f0a9d2e` (validation R1, R3, R4) |   1) `valider()` n'est pas appelée par `POST /devis`. 2) R3 : `adultes + enfants` au lieu de deux enfants par place, Vanille 2/4 refusé à tort. 3) R1 : `date('Y-m-d')` dans la règle, la date simulée est ignorée. 4) Une date invalide n'est pas le seul refus affiché (§2.4) | 1) `279eddd`. 2) `9f7e8ef`. 3) et 4) : hash à compléter après le commit |
+| 1 | `f0a9d2e` (validation R1, R3, R4) |   1) `valider()` n'est pas appelée par `POST /devis`. 2) R3 : `adultes + enfants` au lieu de deux enfants par place, Vanille 2/4 refusé à tort. 3) R1 : `date('Y-m-d')` dans la règle, la date simulée est ignorée. 4) Une date invalide n'est pas le seul refus affiché (§2.4) | 1) `279eddd`. 2) `9f7e8ef`. 3) et 4) : 3d6b5d3b7510e4dd762ec23b2487dc598ea755d6 |
 | 2 | | | |
 | 3 | | | |
 
