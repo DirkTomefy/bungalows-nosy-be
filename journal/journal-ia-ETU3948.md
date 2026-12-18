@@ -24,6 +24,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3 | 14h35 | Claude Code, Sonnet 5.5 | Signaler `round()` dans `getPrixNuit()` (interdit par §1.7) et proposer la version en `intdiv()` | gardée |  | 27 tests de `MajorationTest.php` et 63 comparaisons avec `round()`, sans différence | `5584f83` |
 | 4 | 14h50 | DeepSeek | Intégration de R5, R6, R8 à R10 dans `ReservationController` | modifiée | Le code oubliait le sous-total : je l'ai ajouté et corrigé | Vérifié dans l'affichage | `7b57a59` |
 | 5 | 15h02 | DeepSeek | `TaxeModel` (R11) et `tests/TaxeTest.php` | gardée |  | `php tests/TaxeTest.php` : 10 sur 10 | `52b9185`, `a3eb313` |
+| 6 | vers 15h25 | DeepSeek | `AcompteModel` (R12) : 30 % du net arrondi au millier supérieur, plafonné au net, net entier si l'arrivée est dans moins de 7 jours | à compléter | à compléter | Exemples A, B, D, D2, E, F, G, H du TP et cas limites (7 et 6 jours, net minuscule), lancés sur une copie par Claude Code | `205e4c3`, `378d2ad` |
 
 ## Bilan personnel (trois à cinq lignes)
 
