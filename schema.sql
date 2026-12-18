@@ -48,3 +48,14 @@ CREATE TABLE saison (
     pourcentage INTEGER NOT NULL CHECK (pourcentage > 0),
     CHECK (debut <= fin)
 );
+
+CREATE TABLE majoration_jour (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour        TEXT NOT NULL UNIQUE CHECK (
+        jour IN (
+            'LUNDI', 'MARDI', 'MERCREDI',
+            'JEUDI', 'VENDREDI', 'SAMEDI', 'DIMANCHE'
+        )
+    ),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);

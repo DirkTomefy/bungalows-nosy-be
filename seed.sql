@@ -26,3 +26,8 @@ INSERT INTO saison (nom, debut, fin, pourcentage) VALUES
     ('MOYENNE', '09-16', '11-30', 120),
     ('BASSE',   '01-06', '04-30', 100),
     ('BASSE',   '12-01', '12-14', 100);
+
+
+INSERT INTO majoration_jour (jour, pourcentage) VALUES
+    ('VENDREDI', 120),
+    ('SAMEDI', 120);
