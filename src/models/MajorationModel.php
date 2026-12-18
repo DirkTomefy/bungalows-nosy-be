@@ -37,5 +37,9 @@ class MajorationModel extends Model
 
         return $pourcentage === false ? 100 : (int) $pourcentage;
     }
-    
+
+    public function getPrixNuit(int $base,string $date):int {
+        return (int) round($base*$this->pourcentageSaison($date)*$this->pourcentageJour($date)/10000 );
+    }
+
 }
