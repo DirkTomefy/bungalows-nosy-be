@@ -18,9 +18,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 12h00 | 1 | Controle date (R1) | `7d6d9cc6f35f960da234277fb3ecbd5b80da2052` | | |
-| 2 | 12h23 | 1 | Contrôle de capacité (R3) | `503cca6a0f1e9c6a6f1c42decf7fe191ebb24245` | | |
-| 3 | 12h35 | 1 | Controle de sejour (R4)  | `1cad2cf2c678e64e7d57ad747112de2d311080ca` | | |
+| 1 | 18/12 12h00 | 1 | Controle date (R1) | `7d6d9cc6f35f960da234277fb3ecbd5b80da2052` | | |
+| 2 | 18/12 12h23 | 1 | Contrôle de capacité (R3) | `503cca6a0f1e9c6a6f1c42decf7fe191ebb24245` | | |
+| 3 | 18/12 12h35 | 1 | Controle de sejour (R4)  | `1cad2cf2c678e64e7d57ad747112de2d311080ca` | | |
+| 3 | 18/12 12h35 | 1 | Majoration prix (R5+R6)  | `414fb4f8b406966e42beccaaada94dfc9897f373` | Base 100 000 : Lun 11/01/2027 → 100 000 ; Sam 09/01/2027 → 120 000 ; Ven 07/05/2027 → 144 000 ; Lun 19/07/2027 → 150 000 ; Ven 01/01/2027 → 180 000 ; base 33 333 Ven 07/05/2027 → 48 000 (47 999,52 arrondi) | Période 15/12–05/01 coupée au 31/12 ; arrondi avec round()  | Oubli de l'arrondi, corrigé |
 
 ## Relectures croisées
 

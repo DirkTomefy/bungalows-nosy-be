@@ -45,3 +45,24 @@ CREATE TABLE remise_duree (
 );
 
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
+
+
+CREATE TABLE saison (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom         TEXT    NOT NULL CHECK (nom IN ('HAUTE','MOYENNE','BASSE')),
+    debut       TEXT    NOT NULL,   -- 'MM-JJ', inclus
+    fin         TEXT    NOT NULL,   -- 'MM-JJ', inclus
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0),
+    CHECK (debut <= fin)
+);
+
+CREATE TABLE majoration_jour (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    jour        TEXT NOT NULL UNIQUE CHECK (
+        jour IN (
+            'LUNDI', 'MARDI', 'MERCREDI',
+            'JEUDI', 'VENDREDI', 'SAMEDI', 'DIMANCHE'
+        )
+    ),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
