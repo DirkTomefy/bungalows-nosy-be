@@ -102,11 +102,3 @@ CREATE TABLE penalite (
     remboursement   INTEGER NOT NULL CHECK (remboursement >= 0), -- max(0, verse − montant)
     reste_du        INTEGER NOT NULL CHECK (reste_du >= 0)       -- max(0, montant − verse)
 );
-
--- Paiements du reste dû de la pénalité
-CREATE TABLE penalite_paiement (
-    id             INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_penalite    INTEGER NOT NULL REFERENCES penalite(id),
-    date_paiement  TEXT    NOT NULL,        -- 'AAAA-MM-JJ'
-    montant        INTEGER NOT NULL CHECK (montant > 0)
-);
