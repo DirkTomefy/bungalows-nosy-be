@@ -44,12 +44,14 @@ class PenaliteModel extends Model
         ];
     }
 
-    private function estHauteSaison(string $date): bool
+        /** R14 : seule la nuit d'arrivée compte pour savoir si on est en haute saison. */
+    private function estHauteSaison(string $arrivee): bool
     {
         $stmt = $this->db->prepare(
-            "SELECT COUNT(*) FROM saison WHERE nom = 'HAUTE' AND :mj BETWEEN debut AND fin"
+            "SELECT COUNT(*) FROM saison
+             WHERE nom = 'HAUTE' AND :mj BETWEEN debut AND fin"
         );
-        $stmt->execute([':mj' => substr($date, 5)]);
+        $stmt->execute([':mj' => substr($arrivee, 5)]);
 
         return (int) $stmt->fetchColumn() > 0;
     }
