@@ -95,7 +95,7 @@ class ReservationModel
 
         return $erreurs;
     }
-    public static function validerSejour(array $r): array
+    public function validerSejour(array $r): array
     {
         $erreurs = [];
 
@@ -107,5 +107,15 @@ class ReservationModel
         }
 
         return $erreurs;
+    }
+    public function valider(array $r): array
+    {
+        $erreurs = $this->validerDates($r);
+
+        if (empty($erreurs)) {
+            $erreurs = $this->validerSejour($r);
+        }
+
+        return $erreurs + $this->validerBungalow($r);
     }
 }
