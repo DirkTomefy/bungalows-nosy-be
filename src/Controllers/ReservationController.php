@@ -3,17 +3,15 @@ declare(strict_types=1);
 
 namespace Bungalows\Controllers;
 
-use Bungalows\Dates;
 use Bungalows\models\Disponibilite;
 use Bungalows\models\ReservationModel;
-use Bungalows\models\RemiseModel;
 use PDO;
 
 final class ReservationController
 {
     public function __construct(private PDO $db) {}
 
-    
+    /** Contrôle la demande (R1, R3, R4), puis la disponibilité (R2) seulement si la demande est valide. */
     public function verifier(array $saisie, string $jour): array
     {
         $erreurs = array_values((new ReservationModel($this->db))->valider($saisie, $jour));
@@ -27,21 +25,9 @@ final class ReservationController
             'saisie' => $saisie,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs ? [] : $this->lignesDevis($saisie),
+                'lignes' => $erreurs ? [] : [['Disponibilité', 'Demande acceptable : bungalow libre']],
                 'reservable' => false,
             ],
-        ];
-    }
-
-    private function lignesDevis(array $saisie): array
-    {
-        $nbNuits = count(Dates::nuits($saisie['arrivee'], $saisie['depart']));
-        $pourcentage = (new RemiseModel($this->db))->pourcentageLongueDuree($nbNuits);
-
-        return [
-            ['Disponibilité', 'Demande acceptable : bungalow libre'],
-            ['Nombre de nuits', (string) $nbNuits],
-            ['Remise', $pourcentage > 0 ? "longue durée $pourcentage %" : 'aucune'],
         ];
     }
 }

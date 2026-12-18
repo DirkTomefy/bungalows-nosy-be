@@ -19,7 +19,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | 11h10 | Claude, Sonnet | Génération du model + requete SQL de la disponibilite | gardée |  | Lister tous les bungalows disponibles par rapport à une date en fesant une sql à la main | `4e219ba` |
-| 1 | vers 14h | Claude, Sonnet| R8 : relecture de mon code, création de `lignesDevis()` dans le contrôleur | modifiée | appeler le model entre temps pas une requetes sql dans le controller | 6, 7, 13 et 14 nuits | `7695b1f` |
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
