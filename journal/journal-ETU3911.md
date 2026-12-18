@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** FIDIMANANA Tsimbina Mitantsoa
+**Numéro étudiant :** ETU3911
+**Binôme avec :** RAMANANTSALAMA Dirk Tomefy (ETU3948)
 
 ## Mode d'emploi
 

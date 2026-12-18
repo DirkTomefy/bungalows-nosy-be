@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAMANANTSALAMA Dirk Tomefy
+**Numéro étudiant :** ETU3948
+**Binôme avec :** FIDIMANANA Tsimbina Mitantsoa (ETU3911)
 
 ## Règle
 
