@@ -19,10 +19,11 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | 11h10 | Claude, Sonnet | Génération du model + requete SQL de la disponibilite | gardée |  | Lister tous les bungalows disponibles par rapport à une date en fesant une sql à la main | `4e219ba` |
-| 1 | vers 14h | Claude, Sonnet| R8 : relecture de mon code, création de `lignesDevis()` dans le contrôleur | modifiée | appeler le model entre temps pas une requetes sql dans le controller | 6, 7, 13 et 14 nuits | `7695b1f` |
-| 2 | vers 14h30 | Claude Code, Sonnet 5.5 | R9 : code de la remise de fidélité (table, modèle, comptage des séjours terminés, affichage) | gardée |  | Vérifications faites par l'IA : 26 sur le modèle (seuils 1, 2, 4, 5 séjours ; bornes de la haute saison ; courriel ; séjour annulé), 5 cas dans la page, 23 cas du niveau 1 relancés. À refaire à la main | à compléter |
-| 3 | vers 14h35 | Claude Code, Sonnet 5.5 | Signaler `round()` dans `getPrixNuit()` (interdit par §1.7) et proposer la version en `intdiv()` | gardée |  | 27 tests de `MajorationTest.php` et 63 comparaisons avec `round()`, sans différence | `5584f83` |
-| 4 | vers 14h50 | DeepSeek | Intégration de R5, R6, R8 à R10 dans `ReservationController` | modifiée | Le code oubliait le sous-total : je l'ai ajouté et corrigé | Vérifié dans l'affichage | `7b57a59` |
+| 1 | 14h | Claude, Sonnet| R8 : relecture de mon code, création de `lignesDevis()` dans le contrôleur | modifiée | appeler le model entre temps pas une requetes sql dans le controller | 6, 7, 13 et 14 nuits | `7695b1f` |
+| 2 | 14h30 | Claude Code, Sonnet 5.5 | R9 : code de la remise de fidélité (table, modèle, comptage des séjours terminés, affichage) | gardée |  | Vérifications faites par l'IA : 26 sur le modèle (seuils 1, 2, 4, 5 séjours ; bornes de la haute saison ; courriel ; séjour annulé), 5 cas dans la page, 23 cas du niveau 1 relancés. À refaire à la main | à compléter |
+| 3 | 14h35 | Claude Code, Sonnet 5.5 | Signaler `round()` dans `getPrixNuit()` (interdit par §1.7) et proposer la version en `intdiv()` | gardée |  | 27 tests de `MajorationTest.php` et 63 comparaisons avec `round()`, sans différence | `5584f83` |
+| 4 | 14h50 | DeepSeek | Intégration de R5, R6, R8 à R10 dans `ReservationController` | modifiée | Le code oubliait le sous-total : je l'ai ajouté et corrigé | Vérifié dans l'affichage | `7b57a59` |
+| 5 | 15h02 | DeepSeek | `TaxeModel` (R11) et `tests/TaxeTest.php` | gardée |  | `php tests/TaxeTest.php` : 10 sur 10 | `52b9185`, `a3eb313` |
 
 ## Bilan personnel (trois à cinq lignes)
 
