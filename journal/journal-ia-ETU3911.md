@@ -22,6 +22,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 11h50|Claude,Sonnet5.5 | Creation du Reservation model avec contructeur | modifiée | Il n'utilise pas la le Base.php  | relecture | d53cc7530734521354a9df383c671a5058230aa6 |
 | 2 | 12h25 | Claude,Sonnet5.5 | relecture des fonction avec creation du reservation | gardee | | relecture | `f0a9d2e5bb6644757d3b2e37ed9ad36369475c63` |
 | 3 | 14h40 | Claude,Sonnet5.5 | creation du table sejour minimal | modifiée | modifier ce qui sont de haute saison en copiant le debut et fin depuis la table saison | relecutre | `d6f0370b06f668481c1b17a6880e5c67d36ee5b8` |
+| 4 | 14h40 | Claude,Sonnet5.5 | creation des test | gardée | | relecutre + jeu d'essai| `7a2a72fd5ae8e46efb37961bb6d6ac5123e68439` |
+
 
 ## Bilan personnel (trois à cinq lignes)
 
