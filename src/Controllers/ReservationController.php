@@ -27,21 +27,28 @@ final class ReservationController
             'saisie' => $saisie,
             'resultat' => [
                 'erreurs' => $erreurs,
-                'lignes' => $erreurs ? [] : $this->lignesDevis($saisie),
+                'lignes' => $erreurs ? [] : $this->lignesDevis($saisie, $jour),
                 'reservable' => false,
             ],
         ];
     }
 
-    private function lignesDevis(array $saisie): array
+    private function lignesDevis(array $saisie, string $jour): array
     {
-        $nbNuits = count(Dates::nuits($saisie['arrivee'], $saisie['depart']));
-        $pourcentage = (new RemiseModel($this->db))->pourcentageLongueDuree($nbNuits);
+        $nuits = Dates::nuits($saisie['arrivee'], $saisie['depart']);
+        $nbNuits = count($nuits);
+        $remises = new RemiseModel($this->db);
+        $pourcentage = $remises->pourcentageLongueDuree($nbNuits);
+        $hauteSaison = $remises->contientHauteSaison($nuits);
+        $termines = (new ReservationModel($this->db))->sejoursTermines($saisie['email'], $jour);
+        $fidelite = $remises->pourcentageFidelite($termines, $hauteSaison);
 
         return [
             ['Disponibilité', 'Demande acceptable : bungalow libre'],
             ['Nombre de nuits', (string) $nbNuits],
             ['Remise', $pourcentage > 0 ? "longue durée $pourcentage %" : 'aucune'],
+            ['Séjours terminés du client', (string) $termines],
+            ['Remise de fidélité', $hauteSaison ? 'non applicable (haute saison)' : ($fidelite > 0 ? "$fidelite %" : 'aucune')],
         ];
     }
 }
