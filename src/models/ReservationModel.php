@@ -81,8 +81,10 @@ class ReservationModel extends Model
             return $erreurs;
         }
 
-        if ($r['adultes'] + $r['enfants'] > (int) $bungalow['capacite']) {
-            $erreurs['capacite'] = "Ce bungalow accueille au maximum {$bungalow['capacite']} personnes.";
+        // R3 : deux enfants occupent une place, arrondi à l'entier supérieur.
+        $places = $r['adultes'] + intdiv($r['enfants'] + 1, 2);
+        if ($places > (int) $bungalow['capacite']) {
+            $erreurs['capacite'] = "Capacité dépassée : $places places nécessaires pour {$bungalow['capacite']}.";
         }
 
         return $erreurs;
