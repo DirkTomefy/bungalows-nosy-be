@@ -25,7 +25,13 @@ class PenaliteModel extends Model
 
         $joursAvant  = Dates::ecartJours($dateAnnulation, $arrivee);
         $hauteSaison = $this->estHauteSaison($arrivee);
-        $pourcentage = $this->pourcentage($hauteSaison, $joursAvant);
+        if ($hauteSaison) {
+            $pourcentage = $this->pourcentage($hauteSaison, $joursAvant)* 2;
+        }
+        else{
+            $pourcentage = $this->pourcentage($hauteSaison, $joursAvant);
+        }
+        
 
         // Arrondi à l'ariary le plus proche, 0,5 vers le haut
         $montant = intdiv($net * $pourcentage + 50, 100);
