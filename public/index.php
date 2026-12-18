@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Controllers\DisponibiliteController;
+use Bungalows\models\BungalowModel;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -20,7 +21,7 @@ function page(array $extra = []): void
 {
     $db = Base::ouvrir();
     Flight::render('accueil', $extra + [
-        'bungalows' => $db->query('SELECT * FROM bungalow ORDER BY id')->fetchAll(),
+        'bungalows' => (new BungalowModel($db))->findAll(),
         'reservations' => $db->query('SELECT r.*, b.nom AS bungalow FROM reservation r JOIN bungalow b ON b.id = r.id_bungalow ORDER BY r.arrivee, r.id')->fetchAll(),
         'jour' => jourDuFormulaire(),
         'saisie' => [],

@@ -1,31 +1,10 @@
 <?php
 namespace Bungalows\models;
 
-use Bungalows\Base;
 use Bungalows\Dates;
-use PDO;
 
-class ReservationModel
+class ReservationModel extends Model
 {
-    private PDO $db;
-
-    public function __construct(?PDO $db = null)
-    {
-        $this->db = $db ?? Base::ouvrir();
-    }
-
-    /**
-     * Insère une nouvelle réservation et retourne son id.
-     *
-     * Champs attendus dans $data :
-     *   id_bungalow, nom_client, email, arrivee, depart,
-     *   adultes, enfants (optionnel, 0 par défaut),
-     *   net, taxe, verse
-     *
-     * statut = 'CONFIRMEE' et cree_le = maintenant par défaut.
-     * penalite, remboursement et annulee_le restent NULL (renseignés à l'annulation).
-     */
-
     public static function validerDates(array $r): array
     {
         $erreurs = [];
@@ -50,6 +29,18 @@ class ReservationModel
 
         return $erreurs;
     }
+
+    /**
+     * Insère une nouvelle réservation et retourne son id.
+     *
+     * Champs attendus dans $data :
+     *   id_bungalow, nom_client, email, arrivee, depart,
+     *   adultes, enfants (optionnel, 0 par défaut),
+     *   net, taxe, verse
+     *
+     * statut = 'CONFIRMEE' et cree_le = maintenant par défaut.
+     * penalite, remboursement et annulee_le restent NULL (renseignés à l'annulation).
+     */
     public function insert(array $data): int
     {
         $sql = "INSERT INTO reservation (
@@ -78,7 +69,8 @@ class ReservationModel
 
         return (int) $this->db->lastInsertId();
     }
-     public function validerBungalow(array $r): array
+
+    public function validerBungalow(array $r): array
     {
         $erreurs = [];
 
@@ -95,6 +87,7 @@ class ReservationModel
 
         return $erreurs;
     }
+
     public function validerSejour(array $r): array
     {
         $erreurs = [];
@@ -108,6 +101,7 @@ class ReservationModel
 
         return $erreurs;
     }
+
     public function valider(array $r): array
     {
         $erreurs = $this->validerDates($r);
