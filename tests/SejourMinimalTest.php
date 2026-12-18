@@ -3,9 +3,13 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+use Bungalows\Base;
 use Bungalows\models\SejourMinimalModel;
 
-$m = new SejourMinimalModel();
+// Base en mémoire avec seed.sql : data/bungalows.sqlite n'est pas utilisée.
+$db = Base::enMemoire();
+$db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
+$m = new SejourMinimalModel($db);
 $ok = 0;
 $total = 0;
 

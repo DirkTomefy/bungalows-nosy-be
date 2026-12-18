@@ -24,6 +24,17 @@ class MajorationModel extends Model
         return $pourcentage === false ? 100 : (int) $pourcentage;
     }
 
+    /** Vrai si la nuit 'AAAA-MM-JJ' est dans une saison HAUTE : seule définition de la haute saison. */
+    public function estHauteSaison(string $nuit): bool
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*) FROM saison WHERE nom = 'HAUTE' AND :mj BETWEEN debut AND fin"
+        );
+        $stmt->execute([':mj' => substr($nuit, 5)]);
+
+        return (int) $stmt->fetchColumn() > 0;
+    }
+
     /** Pourcentage du jour de la semaine pour une date 'AAAA-MM-JJ' (100 si pas de majoration). */
     public function pourcentageJour(string $date): int
     {
@@ -38,8 +49,9 @@ class MajorationModel extends Model
         return $pourcentage === false ? 100 : (int) $pourcentage;
     }
 
-    public function getPrixNuit(int $base,string $date):int {
-       
+    /** Prix d'une nuit en entiers : base × saison % × jour % / 10 000, arrondi à 0,5 vers le haut (R5, R6). */
+    public function getPrixNuit(int $base, string $date): int
+    {
         return intdiv($base * $this->pourcentageSaison($date) * $this->pourcentageJour($date) + 5000, 10000);
     }
 

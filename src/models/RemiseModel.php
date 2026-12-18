@@ -42,12 +42,9 @@ final class RemiseModel extends Model
 
     public function contientHauteSaison(array $nuits): bool
     {
-        $st = $this->db->prepare(
-            "SELECT COUNT(*) FROM saison WHERE nom = 'HAUTE' AND :md BETWEEN debut AND fin"
-        );
+        $majorations = new MajorationModel($this->db);
         foreach ($nuits as $nuit) {
-            $st->execute([':md' => substr($nuit, 5)]);
-            if ((int) $st->fetchColumn() > 0) {
+            if ($majorations->estHauteSaison($nuit)) {
                 return true;
             }
         }

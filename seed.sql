@@ -39,8 +39,6 @@ INSERT INTO sejour_minimal (raison, debut, fin, nuits_min) VALUES
     ('FETES', '12-24', '12-31', 5),
     ('FETES', '01-01', '01-01', 5);
 
-INSERT INTO sejour_minimal (raison, debut, fin, nuits_min)
-SELECT 'HAUTE', debut, fin, 3 FROM saison WHERE nom = 'HAUTE';
 INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), (5, 8);
 
 
@@ -55,3 +53,6 @@ INSERT INTO bareme_penalite (haute_saison, jours_min, jours_max, pourcentage) VA
     (1, 14,   27,   30),
     (1, 4,    13,   70),
     (1, NULL, 3,    100);
+INSERT OR IGNORE INTO taxe_sejour (id, montant_par_adulte, max_nuits) VALUES (1, 2000, 7);
+
+INSERT OR IGNORE INTO acompte (id, pourcentage, arrondi, delai_jours) VALUES (1, 30, 1000, 7);
