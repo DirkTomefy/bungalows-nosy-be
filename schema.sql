@@ -37,4 +37,11 @@ CREATE TABLE reservation (
     annulee_le    TEXT,
     CHECK (depart > arrivee)
 );
+
+
+CREATE TABLE remise_duree (
+    min_nuits   INTEGER PRIMARY KEY CHECK (min_nuits > 0),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100)
+);
+
 CREATE INDEX idx_reservation_bungalow ON reservation(id_bungalow, arrivee, depart);
