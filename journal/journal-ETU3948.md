@@ -17,10 +17,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| 0 | 18/12 10h50 | 1 | Disponibilité (R2) : `models/Disponibilite.php` (une requête SQL), `DisponibiliteController`, route `POST /devis` | `4e219ba` | Date du jour 2026-12-18. Ylang 14→16 janv, 13→15 janv, 12→16 janv : refus occupé. Ylang 16→18 janv : accepté. Vanille 2→4 mars : refus fermeture. Vanille 27 fév→1er mars et 8→10 mars : acceptés. Même séjour avec la réservation ignorée : libre | Départ et arrivée le même jour acceptés (`<` et non `<=`). Seul R2 est contrôlé : R1, R3, R4 viennent de la personne A |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 0 | 18/12 10h50 | 1 | Disponibilité (R2) : `models/Disponibilite.php` (une requête SQL), `DisponibiliteController`, route `POST /
+| 5 | 18/12 13h25 | 2 | Réponses aux questions 3 et 4 | `cfcf13a` | Exemples C, E et F de l'énoncé |  |
+| 6 | 18/12 13h32 | 1 | Refus d'un nombre d'enfants négatif | `a4d016c` | Vanille 2/-1 : refus. Vanille 2/0 : accepté |  |
+| 7 | 18/12 13h51 | 2 | Remise de longue durée (R8) : table `remise_duree` (`52fa693`, `fc745ba`) et `RemiseModel` | `8daac04` | 6 nuits : 0 %. 7 et 13 nuits : 10 %. 14 nuits : 15 %. Montants des exemples B (133 200) et F (555 000) | Nouvelle table : supprimer `data/bungalows.sqlite` avant de lancer |
+| 8 | 18/12 13h57 | 2 | Affichage du nombre de nuits et de la remise (R8) dans la page, fonction `lignesDevis()` | `7695b1f` | Vanille 8→14 fév : aucune, 8→15 fév : 10 %. Baobab 1er→14 mars : 10 %, 1er→15 mars : 15 % | Montant pas encore affiché : attend le prix des nuits (R5, R6) de la personne A |
 
 ## Relectures croisées
 
@@ -28,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `f0a9d2e` (validation R1, R3, R4) |   1) `valider()` n'est pas appelée par `POST /devis`. 2) R3 : `adultes + enfants` au lieu de deux enfants par place, Vanille 2/4 refusé à tort. 3) R1 : `date('Y-m-d')` dans la règle, la date simulée est ignorée. 4) Une date invalide n'est pas le seul refus affiché (§2.4) | 1) `279eddd`. 2) `9f7e8ef`. 3) et 4) : 3d6b5d3b7510e4dd762ec23b2487dc598ea755d6 |
+| 1 | `f0a9d2e` (validation R1, R3, R4) |   1) `valider()` n'est pas appelée par `POST /devis`. 2) R3 : `adultes + enfants` au lieu de deux enfants par place, Vanille 2/4 refusé à tort. 3) R1 : `date('Y-m-d')` dans la règle, la date simulée est ignorée. 4) Une date invalide n'est pas le seul refus affiché (§2.4) | 1) `279eddd`. 2) `9f7e8ef`. 3) et 4) : `3d6b5d3` |
 | 2 | | | |
 | 3 | | | |
 
