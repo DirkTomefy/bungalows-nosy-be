@@ -18,9 +18,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 12h00 | 1 | Controle date (R1) | `7d6d9cc6f35f960da234277fb3ecbd5b80da2052` | | |
+| 2 | 12h23 | 1 | Contrôle de capacité (R3) | `503cca6a0f1e9c6a6f1c42decf7fe191ebb24245` | | |
+| 3 | 12h35 | 1 | Controle de sejour (R4)  | `1cad2cf2c678e64e7d57ad747112de2d311080ca` | | |
 
 ## Relectures croisées
 
@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | 90ac992dc29b661b21aa04c8b2ea93444d5a7f96 | Le nom disponnibilite controller porte a confusion | 1c7c96f206ae9d44d010f3be83a965d8c8c8661f |
 | 2 | | | |
 | 3 | | | |
 
