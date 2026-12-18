@@ -78,18 +78,18 @@ class ReservationModel
 
         return (int) $this->db->lastInsertId();
     }
-        public function validerBungalow(int $idBungalow, int $adultes, int $enfants): array
+     public function validerBungalow(array $r): array
     {
         $erreurs = [];
 
-        $bungalow = (new BungalowModel($this->db))->findById($idBungalow);
+        $bungalow = (new BungalowModel($this->db))->findById($r['id_bungalow']);
 
         if ($bungalow === null) {
             $erreurs['id_bungalow'] = "Ce bungalow n'existe pas.";
             return $erreurs;
         }
 
-        if ($adultes + (int)ceil($enfants/2) > (int) $bungalow['capacite']) {
+        if ($r['adultes'] + $r['enfants'] > (int) $bungalow['capacite']) {
             $erreurs['capacite'] = "Ce bungalow accueille au maximum {$bungalow['capacite']} personnes.";
         }
 
