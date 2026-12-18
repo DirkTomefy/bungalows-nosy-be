@@ -42,8 +42,6 @@ La route `POST /devis` de `public/index.php` reste courte : elle appelle le cont
 
 1. Deux périodes `[a1, d1[` et `[a2, d2[` se chevauchent si et seulement si `a1 < d2` **et** `a2 < d1`. Les quatre cas du tableau : 10 → 14 et 14 → 16 : `14 < 16` mais `14 < 14` faux, donc non ; les trois autres : les deux comparaisons sont vraies, donc oui.
 2. Le départ se fait le matin et l'arrivée l'après-midi : le bungalow est libre la nuit du jour J. Exemple : un client part le 16 janvier à 10 h, le suivant arrive le 16 à 14 h. Refuser cette arrivée ferait perdre une nuit à chaque séjour enchaîné.
-3. « Non cumulable » (R10) : la remise existe, mais on ne garde que la plus forte. Exemple C : le client fidèle a droit à 8 %, mais le séjour de 7 nuits donne 10 % ; on applique 10 % et la fidélité est écartée. « Non applicable » (R9) : la condition de la remise n'est pas remplie, elle n'entre même pas dans la comparaison. Exemple E : les nuits du 15, 16 et 17 juillet sont de haute saison, donc pas de fidélité ; avec 5 nuits, pas de remise de longue durée non plus, donc aucune remise.
-4. La taxe ne compte que les 7 premières nuits (R11) : 2 adultes × 7 nuits × 2 000 Ar = 28 000 Ar. Sans cette limite, elle serait de 56 000 Ar pour 14 nuits.
 
 ## Bogue le plus instructif
 
