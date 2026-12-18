@@ -34,4 +34,11 @@ INSERT INTO majoration_jour (jour, pourcentage) VALUES
 
 INSERT OR IGNORE INTO remise_duree (min_nuits, pourcentage) VALUES (7, 10), (14, 15);
 
+
+INSERT INTO sejour_minimal (raison, debut, fin, nuits_min) VALUES
+    ('FETES', '12-24', '12-31', 5),
+    ('FETES', '01-01', '01-01', 5);
+
+INSERT INTO sejour_minimal (raison, debut, fin, nuits_min)
+SELECT 'HAUTE', debut, fin, 3 FROM saison WHERE nom = 'HAUTE';
 INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), (5, 8);

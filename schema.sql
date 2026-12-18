@@ -71,3 +71,14 @@ CREATE TABLE majoration_jour (
     ),
     pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
 );
+
+CREATE TABLE sejour_minimal (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    raison      TEXT    NOT NULL,
+    debut       TEXT    NOT NULL,   -- 'MM-JJ', inclus
+    fin         TEXT    NOT NULL,   -- 'MM-JJ', inclus
+    nuits_min   INTEGER NOT NULL CHECK (nuits_min >= 1),
+    CHECK (debut <= fin)
+);
+
+
