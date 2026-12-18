@@ -42,3 +42,16 @@ INSERT INTO sejour_minimal (raison, debut, fin, nuits_min) VALUES
 INSERT INTO sejour_minimal (raison, debut, fin, nuits_min)
 SELECT 'HAUTE', debut, fin, 3 FROM saison WHERE nom = 'HAUTE';
 INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), (5, 8);
+
+
+INSERT INTO bareme_penalite (haute_saison, jours_min, jours_max, pourcentage) VALUES
+    -- Arrivée hors haute saison
+    (0, 14,   NULL, 0),
+    (0, 7,    13,   30),
+    (0, 2,    6,    70),
+    (0, NULL, 1,    100),
+    -- Arrivée en haute saison
+    (1, 28,   NULL, 0),
+    (1, 14,   27,   30),
+    (1, 4,    13,   70),
+    (1, NULL, 3,    100);

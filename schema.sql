@@ -81,4 +81,12 @@ CREATE TABLE sejour_minimal (
     CHECK (debut <= fin)
 );
 
+CREATE TABLE bareme_penalite (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    haute_saison INTEGER NOT NULL CHECK (haute_saison IN (0, 1)),  -- arrivée en haute saison ?
+    jours_min    INTEGER,          -- NULL = pas de limite basse (arrivée dépassée incluse)
+    jours_max    INTEGER,          -- NULL = pas de limite haute
+    pourcentage  INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
+    CHECK (jours_min IS NULL OR jours_max IS NULL OR jours_max >= jours_min)
+);
 
