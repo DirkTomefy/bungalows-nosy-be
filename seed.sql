@@ -46,9 +46,4 @@ INSERT OR IGNORE INTO remise_fidelite (min_sejours, pourcentage) VALUES (2, 5), 
 
 INSERT OR IGNORE INTO taxe_sejour (id, montant_par_adulte, max_nuits) VALUES (1, 2000, 7);
 
-CREATE TABLE acompte (
-    id          INTEGER PRIMARY KEY CHECK (id = 1),
-    pourcentage INTEGER NOT NULL CHECK (pourcentage BETWEEN 0 AND 100),
-    arrondi     INTEGER NOT NULL CHECK (arrondi > 0),
-    delai_jours INTEGER NOT NULL CHECK (delai_jours >= 0)
-);
+INSERT OR IGNORE INTO acompte (id, pourcentage, arrondi, delai_jours) VALUES (1, 30, 1000, 7);
