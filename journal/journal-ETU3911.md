@@ -31,14 +31,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | 90ac992dc29b661b21aa04c8b2ea93444d5a7f96 | Le nom disponnibilite controller porte a confusion | 1c7c96f206ae9d44d010f3be83a965d8c8c8661f |
-| 2 | | | |
-| 3 | | | |
+| 1 | `90ac992dc29b661b21aa04c8b2ea93444d5a7f96`| Le nom disponnibilite controller porte a confusion | `1c7c96f206ae9d44d010f3be83a965d8c8c8661f` |
+| 2 | `5b61987` (remises R8 à R10, taxe R11, acompte R12) | Calculs corrects : les exemples A à H de l'énoncé donnent les bons montants et les tests passent. Remarques : 1) pas de `tests/AcompteTest.php` alors que R12 a deux cas (7 jours ou plus : 30 % arrondi au millier supérieur ; moins de 7 jours : net entier) ; 2) le barème est lu avec `WHERE id = 1` en dur dans `TaxeModel` et `AcompteModel` ; 3) à l'origine l'acompte plantait sur une base neuve (`INSERT` dans `schema.sql`, `CREATE TABLE` dans `seed.sql`), corrigé par `5b61987` | Remarque 3 corrigée (`5b61987`). Remarques 1 et 2 non corrigées |
+| 3 | `c70889c` (réservation sûre R15, route d'annulation) | `reserver()` est dans une seule transaction `BEGIN IMMEDIATE`, avec `COMMIT` ou `ROLLBACK` dans tous les cas, et `concurrence.php` montre bien la double réservation sans verrou. Remarques : 1) l'email n'est pas vérifié : `pas un email` est accepté (seul le vide est refusé) ; 2) `annuler()` accepte une date d'annulation antérieure à la création de la réservation (annulation du 01/12/2026 d'une réservation créée le 18/12/2026) ; 3) la table `penalite` n'est jamais remplie : le résultat est enregistré dans `reservation` | Remarques 1 à 3 non corrigées, à signaler dans `NOTES.md` si le temps manque |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | 6a6d8b77128fff26f8ceef529359f7a2fd0d671b |
-| 2 | `niveau-2` | |
+| 2 | `niveau-2` | bea19f59d4daef163a08d148eae5702ede51ec78 |
 | 3 | `niveau-3` | |
